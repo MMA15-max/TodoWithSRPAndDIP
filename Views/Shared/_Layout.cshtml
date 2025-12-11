@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Todo App</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        .theme-light {
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+
+        .theme-dark {
+            background-color: #343a40;
+            color: #f8f9fa;
+        }
+
+        .theme-dark .navbar {
+            background-color: #212529 !important;
+        }
+
+        .theme-blue {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+        }
+    </style>
+</head>
+<body class="theme-@ViewData["Theme"]">
+    <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom mb-3">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Todos" asp-action="Index">Todo App</a>
+
+            <div class="d-flex">
+                <!-- Sélecteur de thème -->
+                <form method="post" asp-controller="Account" asp-action="SetTheme" class="d-flex me-3">
+                    <select name="theme" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <option value="light" @(ViewData["Theme"]?.ToString() == "light" ? "selected" : "")>Clair</option>
+                        <option value="dark" @(ViewData["Theme"]?.ToString() == "dark" ? "selected" : "")>Sombre</option>
+                        <option value="blue" @(ViewData["Theme"]?.ToString() == "blue" ? "selected" : "")>Bleu</option>
+                    </select>
+                </form>
+
+                @if (Context.Session.GetString("UserLogin") != null)
+                {
+                    <span class="navbar-text me-3">@Context.Session.GetString("UserLogin")</span>
+                    <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-secondary btn-sm">
+                        Déconnexion
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-sm">
+                        Connexion
+                    </a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
